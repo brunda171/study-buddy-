@@ -694,17 +694,6 @@
 <body>
     <canvas id="bg-canvas"></canvas>
 
-    <!-- Modal for Mind Map detailed notes -->
-    <div class="modal-overlay" id="note-modal">
-        <div class="modal-content">
-            <span class="modal-close"
-                onclick="document.getElementById('note-modal').classList.remove('active')">&times;</span>
-            <h3 class="modal-title" id="modal-title">Subtopic Note</h3>
-            <div class="modal-body" id="modal-body">
-                Detailed notes will appear here.
-            </div>
-        </div>
-    </div>
 
     <div class="app-layout">
         <!-- Sidebar Navigation -->
@@ -719,7 +708,7 @@
                 <li class="nav-item" data-nav-target="concept"><a href="#">🔬 In-Depth Concept</a></li>
                 <li class="nav-item" data-nav-target="notes"><a href="#">📑 Exam Notes</a></li>
                 <li class="nav-item" data-nav-target="mcqs"><a href="#">📝 MCQ Quiz</a></li>
-                <li class="nav-item" data-nav-target="mindmap"><a href="#">🧠 Mind Map</a></li>
+
                 <li class="nav-item" data-nav-target="subjective"><a href="#">🎯 2/5 Marks Prep</a></li>
                 <li class="nav-item" data-nav-target="youtube"><a href="#"> Video Links</a></li>
             </ul>
@@ -744,9 +733,6 @@
                         <div class="hstat-div"></div>
                         <div class="hstat"><span class="hstat-num">10</span><span class="hstat-label">Q&amp;A
                                 Sets</span></div>
-                        <div class="hstat-div"></div>
-                        <div class="hstat"><span class="hstat-num">AI</span><span class="hstat-label">Mind Map</span>
-                        </div>
                     </div>
                 </div>
 
@@ -828,8 +814,7 @@
                 </div>
                 <div id="view-mcqs" class="tab-content" style="display: none; margin-top: 1.5rem; line-height: 1.6;">
                 </div>
-                <div id="view-mindmap" class="tab-content" style="display: none; margin-top: 1.5rem; line-height: 1.6;">
-                </div>
+
                 <div id="view-subjective" class="tab-content"
                     style="display: none; margin-top: 1.5rem; line-height: 1.6;">
                 </div>
@@ -882,7 +867,7 @@
                     if (target === 'dashboard') return;
                     var resultsView = document.getElementById('api-output-view');
                     if (resultsView.style.display !== 'none') {
-                        var labels = { concept: 'In-Depth Concept Mastery', notes: 'Exam Ready Notes', mcqs: 'MCQ Quiz', mindmap: 'Mind Map', subjective: 'Subjective Q&A', youtube: 'Video Links' };
+                        var labels = { concept: 'In-Depth Concept Mastery', notes: 'Exam Ready Notes', mcqs: 'MCQ Quiz', subjective: 'Subjective Q&A', youtube: 'Video Links' };
                         showTab(target, labels[target] || target);
                         document.querySelectorAll('.nav-item').forEach(function (n) { n.classList.remove('active'); });
                         item.classList.add('active');
@@ -1051,40 +1036,6 @@
                     if (data.subjective.five_marks && data.subjective.five_marks.length) makeQABlock('5-Mark Questions', data.subjective.five_marks);
                 }
 
-                // Build visual Mindmap using DOM
-                if (data.mindmap) {
-                    var mmCont = document.getElementById('view-mindmap');
-                    mmCont.innerHTML = '';
-                    var rootWrap = document.createElement('div'); rootWrap.style.cssText = 'text-align:center;margin-bottom:2rem;';
-                    var rootChip = document.createElement('div'); rootChip.style.cssText = 'display:inline-block;padding:0.8rem 2rem;background:linear-gradient(135deg,var(--primary),var(--primary-hover));border-radius:30px;font-size:1.1rem;font-weight:700;color:white;box-shadow:0 4px 20px var(--primary-glow);';
-                    rootChip.textContent = data.mindmap.root || 'Main Topic';
-                    rootWrap.appendChild(rootChip); mmCont.appendChild(rootWrap);
-                    if (data.mindmap.branches && data.mindmap.branches.length) {
-                        var brGrid = document.createElement('div'); brGrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;';
-                        data.mindmap.branches.forEach(function (br) {
-                            var bc = document.createElement('div');
-                            bc.style.cssText = 'padding:1.2rem;background:rgba(0,245,212,0.07);border:1px solid rgba(0,245,212,0.25);border-radius:12px;color:var(--secondary);font-weight:600;text-align:center;transition:transform 0.2s, background 0.2s;cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center;';
-                            var branchTitle = typeof br === 'string' ? br : (br.title || br.name || JSON.stringify(br));
-                            var branchNote = typeof br === 'string'
-                                ? `This is a key concept generated by the AI: ${br}. (The AI model returned a simplified format for this module, so a full paragraph note wasn't generated. Try re-running the generator for deeper analysis!)`
-                                : (br.note || `This is a key concept: ${branchTitle}.`);
-
-                            bc.innerHTML = `<span>${branchTitle}</span><span style="font-size:0.75rem; color:var(--text-muted); margin-top:0.5rem; font-weight:400;">📄 Click for notes</span>`;
-
-                            bc.onmouseover = function () { this.style.transform = 'translateY(-4px)'; this.style.background = 'rgba(0,245,212,0.12)'; };
-                            bc.onmouseout = function () { this.style.transform = 'translateY(0)'; this.style.background = 'rgba(0,245,212,0.07)'; };
-
-                            bc.onclick = function () {
-                                document.getElementById('modal-title').textContent = branchTitle;
-                                document.getElementById('modal-body').textContent = branchNote;
-                                document.getElementById('note-modal').classList.add('active');
-                            };
-
-                            brGrid.appendChild(bc);
-                        });
-                        mmCont.appendChild(brGrid);
-                    }
-                }
 
                 // Auto-show MCQs tab by default
                 showTab('mcqs', 'Smart MCQs');

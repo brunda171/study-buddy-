@@ -6,8 +6,8 @@ const testAPI = async () => {
       body: JSON.stringify({ content: "Explain gravity" })
     });
     const data = await res.json();
-    console.log("API Response Mindmap:");
-    console.dir(data.data.mindmap, { depth: null });
+    console.log("API Response:");
+    console.dir(data.data, { depth: null });
   } catch (err) {
     console.error("Error:", err);
   }

@@ -48,11 +48,6 @@ async function generateSubjectiveQA(rawText) {
     return await callGroqJSON(prompt);
 }
 
-async function generateMindMap(rawText) {
-    const prompt = `Based on this text, generate a hierarchical mind map structure. Return purely as a JSON object with a 'root' node string, and a 'branches' array mapping strings related to root. Text: ${rawText}`;
-    return await callGroqJSON(prompt);
-}
-
 async function generateYouTubeQueries(concepts) {
     const prompt = `Based on these concepts: ${JSON.stringify(concepts)}, generate 3 highly specific YouTube search queries that would yield the best educational videos for learning these topics. Return purely as a JSON array of strings.`;
     return await callGroqJSON(prompt);
@@ -107,15 +102,6 @@ async function generateAllStudyMaterials(rawText) {
     "two_marks": [ { "question": "Q text", "answer": "A text" } ],
     "five_marks": [ { "question": "Q text", "answer": "A text" } ]
   },
-  "mindmap": {
-    "root": "Main Topic",
-    "branches": [
-      {
-        "title": "Subtopic string",
-        "note": "A very detailed, multi-sentence paragraph explanation of this specific subtopic. MUST BE A LONG PARAGRAPH, NOT JUST A SHORT DESCRIPTION."
-      }
-    ]
-  },
   "youtube": ["Search query 1", "Search query 2", "Search query 3", "Search query 4", "Search query 5"]
 }
 
@@ -125,11 +111,9 @@ STRICT REQUIREMENTS:
 3. "mcqs" array MUST have exactly 15 to 20 questions.
 4. "two_marks" array MUST have EXACTLY 10 questions.
 5. "five_marks" array MUST have EXACTLY 10 questions.
-6. "mindmap.branches" MUST have at least 8 items.
-7. "mindmap.branches" MUST be an array of objects. It MUST NOT be an array of strings. Every object MUST have a "title" and a "note" property. If you return an array of strings for the branches, the system will crash.
 
 Text: ${rawText}`;
     return await callGroqJSON(prompt);
 }
 
-module.exports = { extractConcepts, generateMCQs, generateSubjectiveQA, generateMindMap, generateYouTubeQueries, analyzeImage, generateAllStudyMaterials };
+module.exports = { extractConcepts, generateMCQs, generateSubjectiveQA, generateYouTubeQueries, analyzeImage, generateAllStudyMaterials };

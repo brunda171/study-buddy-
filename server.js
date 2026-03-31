@@ -5,7 +5,7 @@ const multer = require('multer');
 const fs = require('fs');
 const path = require('path');
 const pdfParse = require('pdf-parse');
-const { extractConcepts, generateMCQs, generateSubjectiveQA, generateMindMap, generateYouTubeQueries, analyzeImage, generateAllStudyMaterials } = require('./ai_engine');
+const { extractConcepts, generateMCQs, generateSubjectiveQA, generateYouTubeQueries, analyzeImage, generateAllStudyMaterials } = require('./ai_engine');
 const officeParser = require('officeparser');
 
 const app = express();
